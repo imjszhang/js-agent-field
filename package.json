@@ -1,0 +1,38 @@
+{
+  "name": "js-agent-field",
+  "version": "0.1.0",
+  "description": "Shared file-backed intelligence field for local JavaScript agents.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "demo": "node examples/two-agents-demo/agent-a.mjs && node examples/two-agents-demo/agent-b.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "agent",
+    "agents",
+    "intelligence",
+    "jsonl",
+    "coordination",
+    "field"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "js-intel-store": "^0.1.0"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.0"
+  }
+}
