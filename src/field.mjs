@@ -14,18 +14,34 @@ import {
   readManifest,
   registerManifest,
 } from './manifest.mjs';
+import { discoverFieldPath } from './discovery.mjs';
+import { loadManifestFile } from './manifest-file.mjs';
 import { readReceipts, writeReceipt } from './receipt.mjs';
 import { scanField } from './scanner.mjs';
 import { assertNonEmptyString } from './utils.mjs';
 
 export class AgentField {
-  constructor({ fieldPath, agentId, manifest = {}, timezone = 'UTC', logger } = {}) {
-    this.fieldPath = assertNonEmptyString(fieldPath, 'fieldPath');
-    this.agentId = assertNonEmptyString(agentId, 'agentId');
+  constructor({
+    fieldPath,
+    agentId,
+    manifest = {},
+    manifestPath = null,
+    projectDir = process.cwd(),
+    timezone = 'UTC',
+    logger,
+  } = {}) {
+    const fileManifest = manifestPath ? loadManifestFile(manifestPath) : null;
+    const mergedManifest = { ...manifest, ...(fileManifest ?? {}) };
+
+    this.fieldPath = assertNonEmptyString(
+      fieldPath ?? discoverFieldPath(projectDir),
+      'fieldPath',
+    );
+    this.agentId = assertNonEmptyString(agentId ?? mergedManifest.id, 'agentId');
     this.timezone = timezone;
     this.logger = logger;
     this.engine = createStorageEngine({ fieldPath: this.fieldPath, timezone, logger });
-    this.manifest = registerManifest(this.engine, this.agentId, manifest);
+    this.manifest = registerManifest(this.engine, this.agentId, mergedManifest);
   }
 
   publishFact(topic, payload, opts = {}) {

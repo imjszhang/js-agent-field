@@ -5,7 +5,11 @@
   "type": "module",
   "main": "src/index.mjs",
   "exports": {
-    ".": "./src/index.mjs"
+    ".": "./src/index.mjs",
+    "./adapters/local-project": "./src/adapters/local-project.mjs",
+    "./adapters/noop": "./src/adapters/noop.mjs",
+    "./discovery": "./src/discovery.mjs",
+    "./manifest-file": "./src/manifest-file.mjs"
   },
   "files": [
     "src",

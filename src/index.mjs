@@ -30,3 +30,8 @@ export {
 
 export { writeReceipt, readReceipts } from './receipt.mjs';
 export { scanField } from './scanner.mjs';
+
+export { discoverFieldPath } from './discovery.mjs';
+export { loadManifestFile, resolveManifestPath } from './manifest-file.mjs';
+export { createFromProjectDir } from './adapters/local-project.mjs';
+export { createNoopFieldPort } from './adapters/noop.mjs';
